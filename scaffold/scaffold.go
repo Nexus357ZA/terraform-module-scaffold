@@ -3,9 +3,12 @@ package scaffold
 import (
 	"bytes"
 	"fmt"
+	"io"
+	"net/http"
 	"os"
 	"path/filepath"
 	"text/template"
+	"time"
 )
 
 type Config struct {
@@ -103,9 +106,27 @@ func writeLicense(cfg Config) error {
 		return os.WriteFile(filepath.Join(cfg.Dir, "LICENSE"), content, 0o644)
 	default:
 		content, err := licenseFS.ReadFile("licenses/" + cfg.LicenseType)
-		if err != nil {
-			return fmt.Errorf("unsupported license type %q", cfg.LicenseType)
+		if err == nil {
+			return os.WriteFile(filepath.Join(cfg.Dir, "LICENSE"), content, 0o644)
 		}
-		return os.WriteFile(filepath.Join(cfg.Dir, "LICENSE"), content, 0o644)
+		return fetchSPDXLicense(cfg.Dir, cfg.LicenseType)
 	}
+}
+
+func fetchSPDXLicense(dir, id string) error {
+	url := fmt.Sprintf("https://raw.githubusercontent.com/spdx/license-list-data/main/text/%s.txt", id)
+	client := &http.Client{Timeout: 10 * time.Second}
+	resp, err := client.Get(url)
+	if err != nil {
+		return fmt.Errorf("fetching SPDX license %q: %w", id, err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("unsupported license type %q (not in embedded licenses or SPDX list)", id)
+	}
+	content, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("reading SPDX license %q: %w", id, err)
+	}
+	return os.WriteFile(filepath.Join(dir, "LICENSE"), content, 0o644)
 }

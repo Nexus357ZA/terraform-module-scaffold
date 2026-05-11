@@ -43,7 +43,7 @@ terraform-module-scaffold -dir ../my-module -name my-module
 | `-tf-version` | `>= 1.0.0` | Terraform version constraint |
 | `-provider` | (none) | Repeatable: `name` or `name:source:version` |
 | `-ci` | `github` | CI pipeline (`github` or `gitlab`) |
-| `-license` | `MPL-2.0` | License type: `off`, `custom`, `MPL-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `GPL-3.0` |
+| `-license` | `MPL-2.0` | Any SPDX identifier (common ones embedded, others fetched from SPDX), `off`, or `custom` |
 | `-license-file` | `""` | Path to custom license file (required when `-license=custom`) |
 
 ### Examples

@@ -28,7 +28,7 @@ go run . -dir <target> -name <module-name> -provider <provider> -ci <github|gitl
 
 Defaults: `-dir .` `-name my-module` `-ci github` `-license MPL-2.0`
 
-License values: `off` (no license), `custom` (use `-license-file`), or one of `MPL-2.0`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `GPL-3.0`.
+License values: `off` (no license), `custom` (use `-license-file`), or any SPDX identifier (common ones embedded, others fetched from spdx.org at runtime).
 
 Additional flags:
 
@@ -74,7 +74,7 @@ The tool produces these files in `-dir`:
 - `scaffold/templates.go` holds all embedded templates as package-level `*template.Template` vars
 - License texts live in `scaffold/licenses/*` files, loaded via `//go:embed` into an `embed.FS`
 - CI choice is driven solely by `-ci` flag; unknown values return an error
-- License choice driven by `-license` flag; `custom` requires `-license-file`
+- License choice driven by `-license` flag; `custom` requires `-license-file`; unknown SPDX IDs fetched from spdx.org at runtime
 
 ## Agents
 

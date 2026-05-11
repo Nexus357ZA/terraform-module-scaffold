@@ -43,7 +43,7 @@ func main() {
 	var providers providerFlags
 	flag.Var(&providers, "provider", "terraform provider (name, or name:source:version)")
 	ciType := flag.String("ci", "github", "ci pipeline type (github or gitlab)")
-	licenseType := flag.String("license", "MPL-2.0", "license type (off, custom, MPL-2.0, MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, GPL-3.0)")
+	licenseType := flag.String("license", "MPL-2.0", "license type (off, custom, or any SPDX identifier; common ones embedded)")
 	licenseFile := flag.String("license-file", "", "path to custom license file (required when -license=custom)")
 
 	flag.Parse()
